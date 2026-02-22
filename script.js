@@ -12,7 +12,7 @@ function generateRandomColour(){
   const red = generateRandomNumber(0,225)
   const green = generateRandomNumber(0,225)
   const blue = generateRandomNumber(0,255)
-  return `RGB(${red}, ${green}, ${blue})`
+  return `rgb(${red}, ${green}, ${blue})`
 }
 function incrementScore(){
   score += 1;
@@ -31,7 +31,7 @@ function validateResult(el){
 
 }
  function startGame(){
-    score = Number(window.localStorage.getItem('score')) ?? 0 
+    score = Number(window.localStorage.getItem('score') )?? 0 
     scoreContainer.innerText = score
 
   container.innerHTML = null
@@ -42,7 +42,7 @@ function validateResult(el){
 for( let i = 0;i<6;i++){
   const div = document.createElement('div')
   div.addEventListener('click',validateResult)
-  div.style.backgroundColor = i ===ansIndex ? rendomColour : generateRandomColour()
+  div.style.backgroundColor = i ===  ansIndex ? rendomColour : generateRandomColour()
   container.append(div)
 
 }
